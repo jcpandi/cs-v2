@@ -66,7 +66,7 @@ const PARTS = [
 ];
 
 const N = PARTS.length;
-const AUTOPLAY_MS = 6000;
+const AUTOPLAY_MS = 7000;
 
 export default function HomeHero() {
   const [active, setActive] = useState(0);
@@ -75,7 +75,11 @@ export default function HomeHero() {
   const [still, setStill] = useState(false); // prefers-reduced-motion
   const startX = useRef<number | null>(null);
 
-  const go = useCallback((i: number) => setActive(((i % N) + N) % N), []);
+  const [moved, setMoved] = useState(false); // the cross-fade plays only once the deck has moved, never on load
+  const go = useCallback((i: number) => {
+    setMoved(true);
+    setActive(((i % N) + N) % N);
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -162,6 +166,7 @@ export default function HomeHero() {
         {/* The deck: one card per part of the system, the front one in sync with the pipe below */}
         <div
           className="deck hero__in"
+          data-moved={moved ? "true" : undefined}
           style={{ "--i": 3 } as React.CSSProperties}
           role="region"
           aria-roledescription="carousel"
