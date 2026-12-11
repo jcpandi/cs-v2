@@ -1,10 +1,10 @@
-import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/site";
+import { PHONE_DISPLAY, PHONE_HREF, SERVICE_AREA } from "@/lib/site";
 
 // Every answer restates something the site already says. Nothing here is new.
 const FAQ = [
   {
     q: "Where do you work?",
-    a: "We serve homeowners across South Carolina. Call us with your address and we'll let you know.",
+    a: `Homeowners across South Carolina's Upstate, including ${SERVICE_AREA.join(", ")} and the towns around them. Call with your address and we'll let you know.`,
   },
   {
     q: "Is the estimate free?",
@@ -38,6 +38,9 @@ export default function Faq() {
             <p>Don&apos;t see yours? Call and ask.</p>
             <a href={PHONE_HREF} className="faq__phone">
               {PHONE_DISPLAY}
+            </a>
+            <a href="#estimate" className="faq__est" data-cta-type="estimate">
+              Or get a free estimate
             </a>
           </div>
         </div>

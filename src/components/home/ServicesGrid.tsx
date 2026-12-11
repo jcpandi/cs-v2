@@ -4,6 +4,7 @@ import { useState } from "react";
 import { SERVICES } from "@/lib/site";
 import { requestEstimate } from "@/lib/estimate";
 import { ArrowIcon } from "../Icons";
+import NextStep from "./NextStep";
 
 /*
  * Services as an index: six big rows on the right, one photo stage on the left that follows
@@ -52,13 +53,13 @@ export default function ServicesGrid() {
               >
                 <div className="svc__thumb">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={s.image} alt={s.alt} width={1000} height={750} loading="lazy" />
+                  <img src={s.image.replace(".webp", "-480.webp")} alt={s.alt} width={1000} height={750} loading="lazy" />
                 </div>
                 <div className="svc__body">
                   <h3>{s.title}</h3>
                   <p>{s.blurb}</p>
                 </div>
-                <button type="button" className="svc__cta" onClick={() => requestEstimate(s.key)}>
+                <button type="button" className="svc__cta" data-cta-type="estimate" data-cta={`services-${s.key}`} onClick={() => requestEstimate(s.key)}>
                   Get an estimate<span className="visually-hidden"> for {s.title.toLowerCase()}</span>
                   <ArrowIcon className="svc__arrow" aria-hidden />
                 </button>
@@ -66,6 +67,8 @@ export default function ServicesGrid() {
             ))}
           </ul>
         </div>
+
+        <NextStep zone="services-end" line="Not sure which service you need? Tell us what's happening and we'll point you to the right fix." />
       </div>
     </section>
   );

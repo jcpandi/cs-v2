@@ -10,8 +10,10 @@ const nextConfig: NextConfig = {
     : {
         cacheComponents: true,
         partialPrefetching: true,
-        // Belt and braces: tell crawlers not to index anything, even non-HTML assets.
+        // Belt and braces while the site is a preview: tell crawlers not to index anything, even
+        // non-HTML assets. Lifts once NEXT_PUBLIC_SITE_INDEX=true (see src/lib/seo.ts).
         async headers() {
+          if (process.env.NEXT_PUBLIC_SITE_INDEX === "true") return [];
           return [
             {
               source: "/:path*",

@@ -1,5 +1,6 @@
 import { REVIEW_COUNT, REVIEW_RATING, SERVICE_AREA } from "@/lib/site";
 import { GoogleG, PinIcon, StarIcon } from "../Icons";
+import NextStep from "./NextStep";
 
 export default function AreaReviews() {
   return (
@@ -49,6 +50,8 @@ export default function AreaReviews() {
             </div>
           </div>
         </div>
+
+        <NextStep zone="area-end" line="Not sure we cover your address? Call and ask, or send your ZIP with an estimate request." />
       </div>
     </section>
   );

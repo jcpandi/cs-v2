@@ -20,7 +20,7 @@ export default function SiteHeader() {
       <div className="container hdr__bar">
         <a href="#top" className="hdr__logo" aria-label="CS Septic & Services, back to top">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-cs-green.png" alt="CS Septic & Services" width={720} height={370} />
+          <img src="/logo-cs-green.webp" alt="CS Septic & Services" width={720} height={370} />
         </a>
 
         <nav className="hdr__nav" aria-label="Main">
@@ -32,11 +32,11 @@ export default function SiteHeader() {
         </nav>
 
         <div className="hdr__actions">
-          <a href={PHONE_HREF} className="hdr__phone" aria-label={`Call ${PHONE_DISPLAY}`}>
+          <a href={PHONE_HREF} className="hdr__phone" aria-label={`Call ${PHONE_DISPLAY}`} data-cta="header">
             <PhoneIcon className="hdr__phone-icon" />
             <span className="hdr__phone-num">{PHONE_DISPLAY}</span>
           </a>
-          <a href="#estimate" className="btn btn--primary btn--sm hdr__cta">
+          <a href="#estimate" className="btn btn--primary btn--sm hdr__cta" data-cta="header" data-cta-type="estimate">
             Free estimate
           </a>
           <button
@@ -59,10 +59,10 @@ export default function SiteHeader() {
               {n.label}
             </a>
           ))}
-          <a href="#estimate" className="btn btn--primary" onClick={() => setOpen(false)}>
+          <a href="#estimate" className="btn btn--primary" data-cta="menu" data-cta-type="estimate" onClick={() => setOpen(false)}>
             Get a free estimate
           </a>
-          <a href={PHONE_HREF} className="btn btn--ghost-dark">
+          <a href={PHONE_HREF} className="btn btn--ghost-dark" data-cta="menu">
             <PhoneIcon className="btn__icon" /> Call {PHONE_DISPLAY}
           </a>
         </nav>

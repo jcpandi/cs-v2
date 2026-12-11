@@ -12,6 +12,8 @@ import EstimateClose from "@/components/home/EstimateClose";
 import SiteFooter from "@/components/home/SiteFooter";
 import CallBar from "@/components/home/CallBar";
 import SmoothAnchors from "@/components/SmoothAnchors";
+import EmergencyStrip from "@/components/home/EmergencyStrip";
+import BusinessSchema from "@/components/home/BusinessSchema";
 
 export default function Home() {
   return (
@@ -22,6 +24,7 @@ export default function Home() {
       <SiteHeader />
       <main id="main">
         <HomeHero />
+        <EmergencyStrip />
         <ServicesGrid />
         <SymptomPicker />
         <SystemLine />
@@ -33,6 +36,7 @@ export default function Home() {
       <SiteFooter />
       <CallBar />
       <SmoothAnchors />
+      <BusinessSchema />
     </>
   );
 }

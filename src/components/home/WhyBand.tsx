@@ -47,9 +47,14 @@ export default function WhyBand() {
                   </li>
                 ))}
               </ul>
-              <a href={PHONE_HREF} className="btn btn--primary btn--lg">
-                <PhoneIcon className="btn__icon" /> Talk to us: {PHONE_DISPLAY}
-              </a>
+              <div className="why__actions" data-cta-zone="why">
+                <a href={PHONE_HREF} className="btn btn--primary btn--lg">
+                  <PhoneIcon className="btn__icon" /> Call {PHONE_DISPLAY}
+                </a>
+                <a href="#estimate" className="btn btn--ghost-dark btn--lg" data-cta-type="estimate">
+                  Get a free estimate
+                </a>
+              </div>
             </div>
           </div>
 

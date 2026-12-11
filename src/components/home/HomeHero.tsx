@@ -126,11 +126,11 @@ export default function HomeHero() {
             The right fix, not the biggest job, for South Carolina homeowners.
           </p>
           <div className="hero__actions hero__in" style={{ "--i": 3 } as React.CSSProperties}>
-            <a href={PHONE_HREF} className="btn btn--primary btn--lg hero__call">
+            <a href={PHONE_HREF} className="btn btn--primary btn--lg hero__call" data-cta="hero">
               <PhoneIcon className="btn__icon" /> Call {PHONE_DISPLAY}
             </a>
-            <a href="#estimate" className="btn btn--ghost-light btn--lg">
-              Free estimate
+            <a href="#estimate" className="btn btn--ghost-light btn--lg" data-cta="hero" data-cta-type="estimate">
+              Get a free estimate
             </a>
           </div>
           <ul className="hero__facts hero__in" style={{ "--i": 4 } as React.CSSProperties} aria-label="Why homeowners call us">
@@ -148,8 +148,8 @@ export default function HomeHero() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/photos/hero-truck.webp"
-            srcSet="/photos/hero-truck-sm.webp 960w, /photos/hero-truck.webp 1536w"
-            sizes="(max-width: 64rem) 100vw, 85vw"
+            srcSet="/photos/hero-truck-640.webp 640w, /photos/hero-truck-sm.webp 960w, /photos/hero-truck.webp 1536w"
+            sizes="(max-width: 64rem) calc(100vw - 32px), 85vw"
             alt=""
             width={1536}
             height={1024}
@@ -201,7 +201,16 @@ export default function HomeHero() {
                 >
                   <div className="deck__media">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.img} alt="" width={1600} height={1067} loading={i === 0 ? "eager" : "lazy"} style={{ objectPosition: p.pos }} />
+                    <img
+                      src={`${p.img.replace(".jpg", "")}-800.webp`}
+                      srcSet={`${p.img.replace(".jpg", "")}-480.webp 480w, ${p.img.replace(".jpg", "")}-800.webp 800w`}
+                      sizes="(max-width: 40rem) 90vw, 20rem"
+                      alt=""
+                      width={1600}
+                      height={1067}
+                      loading={i === 0 ? "eager" : "lazy"}
+                      style={{ objectPosition: p.pos }}
+                    />
                     <span className="deck__num" aria-hidden>
                       {i + 1}
                     </span>

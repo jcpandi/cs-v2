@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import NextStep from "./NextStep";
 
 /*
  * "How a septic system works": the four parts laid out along one line, the way the water travels,
@@ -70,7 +71,16 @@ export default function SystemLine() {
               </span>
               <div className="line__media">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={s.img} alt={s.alt} loading="lazy" width={1600} height={1067} style={{ objectPosition: s.pos }} />
+                <img
+                  src={`${s.img.replace(".jpg", "")}-800.webp`}
+                  srcSet={`${s.img.replace(".jpg", "")}-480.webp 480w, ${s.img.replace(".jpg", "")}-800.webp 800w`}
+                  sizes="(max-width: 40rem) 100vw, (max-width: 64rem) 50vw, 300px"
+                  alt={s.alt}
+                  loading="lazy"
+                  width={1600}
+                  height={1067}
+                  style={{ objectPosition: s.pos }}
+                />
               </div>
               <h3>{s.title}</h3>
               <p>{s.body}</p>
@@ -86,6 +96,8 @@ export default function SystemLine() {
             </li>
           ))}
         </ol>
+
+        <NextStep zone="how-end" line="Not sure which part is acting up? We'll find it and explain your options before any work starts." />
       </div>
     </section>
   );

@@ -64,10 +64,11 @@ export default function SymptomPicker() {
   const estimate = (
     <button
       type="button"
+      data-cta-type="estimate"
       onClick={() => requestEstimate(sym.services[0])}
       className={`btn ${sym.callFirst ? "btn--ghost-dark" : "btn--primary"}`}
     >
-      Request an estimate
+      Get a free estimate
     </button>
   );
 

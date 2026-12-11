@@ -7,7 +7,7 @@ export default function SiteFooter() {
         <div className="ftr__mast">
           <a href="#top" className="ftr__logo" aria-label="CS Septic & Services, back to top">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-cs-white.png" alt="CS Septic & Services" width={720} height={370} />
+            <img src="/logo-cs-white.webp" alt="CS Septic & Services" width={720} height={370} />
           </a>
           <div className="ftr__call">
             <p>Septic repairs, new systems and service for homeowners across South Carolina.</p>
